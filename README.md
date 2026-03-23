@@ -1,36 +1,87 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# HireFlowAI
 
-## Getting Started
+HireFlowAI is a two-page MVP for tailoring a resume to a real job brief and drafting a short cover letter from the material a candidate already has.
 
-First, run the development server:
+## Tech stack
+
+- Next.js 16 App Router
+- TypeScript
+- Tailwind CSS 4
+- Gemini API
+
+## Features
+
+- Editorial landing page at `/`
+- Dedicated workspace at `/workspace`
+- Light and dark themes with persistent theme switching
+- Text or PDF input mode for both the job description and the resume
+- Client-side PDF text extraction before analysis
+- Gemini-backed API route that returns structured JSON
+- Document-style results for:
+  - Match overview
+  - Matched skills
+  - Missing skills / gaps
+  - Tailored professional summary
+  - Cover letter
+- Cover letter PDF export
+- Sample text and sample PDF actions for quick testing
+- Basic loading, validation, and error states
+- Refined branding, custom tab icon, and PDF export footer
+
+## Getting started
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Create a local environment file:
+
+```powershell
+Copy-Item .env.example .env.local
+```
+
+3. Add your Gemini API key to `.env.local`:
+
+```bash
+GEMINI_API_KEY=your_key_here
+```
+
+You can optionally override the default model:
+
+```bash
+GEMINI_MODEL=gemini-2.5-flash
+```
+
+4. Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+5. Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/app/page.tsx`: landing page route
+- `src/app/workspace/page.tsx`: workspace route
+- `src/app/api/analyze/route.ts`: Gemini-backed analysis endpoint
+- `src/components/landing/landing-page.tsx`: marketing page sections
+- `src/components/workspace/workspace-shell.tsx`: workspace orchestration
+- `src/components/workspace/document-input.tsx`: text/PDF source input UI
+- `src/components/workspace/results-document.tsx`: document-style output rendering
+- `src/lib/pdf.ts`: client-side PDF loading and text extraction helpers
+- `src/lib/export.ts`: cover-letter PDF export helper
+- `src/lib/types.ts`: shared request/response types
+- `src/lib/validation.ts`: request validation and schema helpers
+- `src/lib/gemini.ts`: Gemini request helper
 
-## Learn More
+## Notes
 
-To learn more about Next.js, take a look at the following resources:
+- The API route uses structured JSON output so the frontend can render safely.
+- The Gemini request runs server-side, so the API key does not ship to the browser.
+- Uploaded PDFs are parsed in the browser, and the extracted plain text is sent to the API route.
+- There is no authentication or database in this first version by design.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Made by ISA.
